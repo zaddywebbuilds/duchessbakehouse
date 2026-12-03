@@ -622,6 +622,197 @@ section { position: relative; }
 @keyframes slide { to { transform: translateX(-100%); } }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 
+/* ===================== christmas (seasonal) =====================
+   Deliberately kept in the house palette rather than red-and-green: the two
+   flyers supply the festive colour, and a Christmas-coloured band around them
+   would fight both the flyers and the rest of the page. */
+.xmas {
+  background:
+    radial-gradient(60% 50% at 88% 0%, rgba(232, 179, 61, .16), transparent 70%),
+    radial-gradient(55% 45% at 4% 100%, rgba(239, 170, 182, .22), transparent 70%),
+    var(--cream-100);
+  border-block: 1px solid var(--pink-100);
+}
+
+/* Two stacked bands rather than two side-by-side columns: the deal flyer is a
+   3:4 poster, so pairing it with the shorter price list left a tall ragged gap
+   beside the menu. */
+.xmas__layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---- the deal card ---- */
+.xmas__deal {
+  display: grid;
+  gap: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--pink-100);
+  box-shadow: var(--shadow-md);
+}
+@media (min-width: 760px) {
+  .xmas__deal {
+    grid-template-columns: minmax(250px, 340px) 1fr;
+    align-items: start;
+  }
+}
+
+.xmas__flyer {
+  display: block;
+  overflow: hidden;
+  background: var(--pink-50);
+}
+/* height:auto so the owner's poster is never cropped */
+.xmas__flyer img {
+  width: 100%;
+  height: auto;
+  transition: transform .9s var(--ease);
+}
+.xmas__flyer:hover img { transform: scale(1.04); }
+
+.xmas__dealbody { padding: 1.6rem 1.5rem 1.7rem; }
+
+.xmas__flag {
+  display: inline-block;
+  padding: .32rem .85rem;
+  border-radius: var(--r-pill);
+  background: var(--berry-500);
+  color: var(--white);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.xmas__price {
+  margin: .9rem 0 .1rem;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.xmas__price b {
+  font-size: clamp(2.1rem, 1.6rem + 1.9vw, 2.9rem);
+  font-weight: 600;
+  color: var(--plum-900);
+}
+.xmas__spec {
+  margin: 0 0 1.2rem;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+
+.xmas__h {
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--pink-600);
+  margin: 0 0 .55rem;
+}
+.xmas__group + .xmas__group { margin-top: 1.5rem; }
+
+.xmas__list {
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: .3rem;
+  font-size: .95rem;
+  color: var(--plum-800);
+}
+.xmas__list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.xmas__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-400);
+}
+
+.xmas__cta { width: 100%; margin-top: .35rem; }
+
+/* ---- the price list ---- */
+.xmas__menu {
+  padding: 1.75rem 1.65rem;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid var(--pink-100);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 680px) {
+  .xmas__menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2.25rem;
+    align-content: start;
+  }
+  .xmas__group + .xmas__group { margin-top: 0; }
+  .xmas__group { margin-bottom: 1.5rem; }
+  .xmas__foot { grid-column: 1 / -1; }
+}
+@media (min-width: 1080px) {
+  .xmas__menu { grid-template-columns: repeat(4, 1fr); gap: 0 2rem; }
+}
+
+.xmas-list { margin: 0; display: grid; }
+
+.xmas-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  padding: .55rem 0;
+  border-bottom: 1px dashed var(--pink-100);
+}
+.xmas-row:last-child { border-bottom: 0; }
+.xmas-row dt {
+  font-size: .97rem;
+  color: var(--plum-900);
+}
+.xmas-row dt small {
+  display: block;
+  font-size: .82rem;
+  color: var(--ink-soft);
+  margin-top: .1rem;
+}
+.xmas-row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--berry-600);
+  white-space: nowrap;
+}
+
+.xmas__foot {
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--pink-100);
+  display: grid;
+  gap: 1.2rem;
+  align-items: center;
+}
+@media (min-width: 560px) {
+  .xmas__foot { grid-template-columns: 150px 1fr; gap: 1.4rem; }
+}
+
+.xmas__flyer--sm {
+  border-radius: var(--r-md);
+  border: 1px solid var(--pink-100);
+}
+
+.xmas__note {
+  margin: 0 0 1rem;
+  font-size: .92rem;
+  color: var(--ink-soft);
+}
+
 /* ===================== occasions ===================== */
 .occasions { background: var(--cream-50); }
 
