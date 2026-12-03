@@ -150,12 +150,13 @@ Decisions worth keeping if the code changes hands:
   multiplies quantity by the rates already printed in the menu and nothing
   else — no discounts, no bundle pricing.
 
-  **The Christmas section is the one exception** (`#christmas`). Its prices are
-  transcribed from the owner's own two flyers, which are a fixed seasonal
+  **The December promo section is the one exception** (`#christmas`). Its prices
+  are transcribed from the owner's own two flyers, which are a fixed seasonal
   menu rather than a custom-design quote — the same footing as the printed
-  small chops rates. It is seasonal: take the section, its nav links and
-  `assets/img/christmas-*` down after Christmas, or replace it with the next
-  campaign. Nothing else depends on it.
+  small chops rates. **The rates run only to the end of December.** In early
+  January, take down the section, its nav/drawer/footer links, the `.xmas*`
+  block in `assets/css/style.css` and `assets/img/christmas-*`, or replace it
+  with the next campaign. Nothing else depends on it.
 - **Nothing is booked.** Every flow ends by opening WhatsApp. No confirmation,
   no reservation, no availability claim.
 - **Guest count is passed along, not converted.** The page says the kitchen
