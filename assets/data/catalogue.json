@@ -41,7 +41,7 @@
     },
     {
       "slug": "congratulations-sheet",
-      "name": "Congratulations Sheet",
+      "name": "sheet cake",
       "category": "celebration",
       "sub": "Fresh fruit & chocolate drip",
       "alt": "Rectangular congratulations cake with fresh fruit topping and chocolate drip",
@@ -49,7 +49,7 @@
       "imgFallback": "cake-02.jpg",
       "featured": false,
       "tall": false,
-      "price": "",
+      "price": "175,000",
       "description": ""
     },
     {
