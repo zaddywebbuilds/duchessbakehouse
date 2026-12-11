@@ -248,19 +248,6 @@
       "description": ""
     },
     {
-      "slug": "vintage-crown",
-      "name": "Vintage Crown",
-      "category": "wedding",
-      "sub": "Rose ring finish",
-      "alt": "Cream buttercream cake ringed with piped roses on a black board",
-      "img": "cake-20.webp",
-      "imgFallback": "cake-20.jpg",
-      "featured": false,
-      "tall": false,
-      "price": "",
-      "description": ""
-    },
-    {
       "slug": "sixty-in-pink",
       "name": "Sixty in Pink",
       "category": "birthday",
